@@ -5,9 +5,11 @@
 // Les adresses et jetons des sources viennent du Hub (capacités du manifeste) :
 // chaque service donne à VIGIE un jeton dérivé pour lui seul — jamais le jeton
 // qu'il partage avec le Hub.
+import fs from 'node:fs';
 import { lireConfig } from '../socle/src/index.js';
 
-export const VERSION = '1.6.1';
+// La version est celle de package.json : un seul endroit à changer.
+export const VERSION = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
 const URL_OU_VIDE = { type: 'url', defaut: '' };
 const DERIVE = /^cer_[a-z0-9][a-z0-9-]{1,30}_[0-9a-f]{64}$/;

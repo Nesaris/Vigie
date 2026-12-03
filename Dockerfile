@@ -7,7 +7,10 @@ ARG NODE_IMAGE=node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a5
 FROM ${NODE_IMAGE}
 # Paquets du système à jour, et pas de npm, npx, corepack ni yarn : le service
 # n'a aucune dépendance npm, ils n'ont rien à faire dans l'image.
-RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
+# Le jour de la mise à niveau est passé par la publication : la couche n'est
+# jamais reprise d'un cache plus ancien que ce jour.
+ARG MISE_A_NIVEAU=inconnu
+RUN : "$MISE_A_NIVEAU" && apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 RUN apk add --no-cache tini \
  && addgroup -S -g 10004 vigie && adduser -S -G vigie -u 10004 -H -s /sbin/nologin vigie \
  && mkdir -p /data && chown vigie:vigie /data && chmod 700 /data \

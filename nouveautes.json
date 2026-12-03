@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.6.2",
+    "date": "2026-12-04",
+    "points": [
+      "Image : paquets du système remis au niveau du jour de la publication (failles hautes de BusyBox et d’OpenSSL corrigées) ; la version affichée suit désormais package.json."
+    ]
+  },
+  {
     "version": "1.6.1",
     "date": "2026-11-27",
     "points": [
