@@ -3,7 +3,7 @@
   "manifestVersion": 1,
   "id": "vigie",
   "name": "VIGIE",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "description": "Audit, veille et bouclier du réseau : règles Codex64, IPS de la passerelle UniFi croisé aux listes de menaces, attaquants bloqués à la frontière, IA au choix.",
   "icon": "shield",
   "repository": "https://github.com/CodexX64/vigie",
@@ -54,7 +54,7 @@
       "key": "IMAGE_TAG",
       "label": "Version de l'image",
       "type": "string",
-      "default": "1.6.2",
+      "default": "1.7.0",
       "help": "Étiquette de l'image vigie.",
       "advanced": true
     },
@@ -328,6 +328,14 @@
       "type": "string",
       "default": "",
       "advanced": true
+    },
+    {
+      "key": "SOCLE_SUPPORT",
+      "label": "Formulaire pour signaler un problème",
+      "type": "string",
+      "default": "",
+      "advanced": true,
+      "help": "Une adresse https:// : la page Sécurité de chaque compte y renvoie, avec le nom et la version du service. Vide : le Hub pose le sien (Réglages → Signalement), sinon aucun lien."
     }
   ],
   "api": {

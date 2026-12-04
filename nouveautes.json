@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.7.0",
+    "date": "2026-12-04",
+    "points": [
+      "Page Sécurité : « Signaler un problème » ouvre le formulaire de support avec le nom et la version du service déjà remplis (adresse posée par le Hub, Réglages → Signalement).",
+      "Écran de connexion givré : bascule clair / sombre dans l’en-tête, et champs remplis par le navigateur lisibles dans les deux thèmes."
+    ]
+  },
+  {
     "version": "1.6.2",
     "date": "2026-12-04",
     "points": [
