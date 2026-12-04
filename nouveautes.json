@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.8.0",
+    "date": "2026-12-04",
+    "points": [
+      "Codes d’erreur : chaque message d’erreur porte un code court, à copier, qui désigne l’endroit du code qui a refusé ; une erreur interne porte aussi une référence retrouvable dans le journal. « Signaler » préremplit le formulaire avec le service, la version, le code, la référence et la route : la correction va droit à la ligne."
+    ]
+  },
+  {
     "version": "1.7.1",
     "date": "2026-12-04",
     "points": [

@@ -7,6 +7,7 @@
 import {
   Api, porte, pageSecurite, pageComptes, h, icone, basculeTheme, appliquerTheme,
   toast, confirmer, dialogue, feuille, ajouterPictos,
+  noterErreur,
 } from '/socle/compte.js';
 import { installerDisposition } from '/socle/disposition.js';
 import { pageBouclier } from './bouclier.js';
@@ -161,7 +162,7 @@ const interrupteur = (marche, libelle, surChange) => {
 const ligneReglage = (titre, aide, controle) => h('div', { class: 'reglage-ligne' }, h('div', {}, h('strong', { text: titre }), aide ? h('small', { text: aide }) : null), controle);
 const telecharger = async (chemin, nom) => {
   const r = await fetch(chemin, { credentials: 'same-origin' });
-  if (!r.ok) { let m = 'Téléchargement impossible.'; try { m = (await r.json()).error || m; } catch { /* corps non JSON */ } throw new Error(m); }
+  if (!r.ok) { let m = 'Téléchargement impossible.'; try { const j = await r.json(); m = j.error || m; noterErreur(j, r.status, { methode: 'GET', chemin }); } catch { /* corps non JSON */ } throw new Error(m); }
   const a = h('a', { href: URL.createObjectURL(await r.blob()), download: nom });
   document.body.append(a); a.click(); a.remove();
 };

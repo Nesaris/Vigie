@@ -424,7 +424,7 @@ test('renfort : ce qui rend VIGIE sourde ou envoie ses alertes ailleurs le deman
   await sansRenfort(async () => {
     assert.equal((await admin.post('/api/actions', { type: 'quarantine', appareil: 'sw', forcer: true })).status, 403, 'forcer une isolation');
   });
-  assert.deepEqual((await lecteur.get('/api/audits/..%2F..%2Fx')).json, { error: 'Introuvable.' }, 'un identifiant hors format n’atteint pas le magasin');
+  { const j = (await lecteur.get('/api/audits/..%2F..%2Fx')).json; assert.equal(j.error, 'Introuvable.', 'un identifiant hors format n’atteint pas le magasin'); assert.match(j.code, /^VIGI-404-/); }
   assert.equal(vigie.magasin.reglage('veille').actif, true);
   assert.equal((await admin.put('/api/reglages/telegram', { seuil: 'eleve' })).status, 200);
 });
