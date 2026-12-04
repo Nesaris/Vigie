@@ -64,7 +64,7 @@ services:
       SOCLE_PROXYS: "{{config.SOCLE_PROXYS}}"
       SOCLE_ORIGINES: "{{config.SOCLE_ORIGINES}}"
       SOCLE_URL_PUBLIQUE: "{{config.SOCLE_URL_PUBLIQUE}}"
-      SOCLE_THEME: "{{hub.theme}}"
+      SOCLE_THEME: "{{hub.apparence}}"
       SOCLE_DISPOSITION: "{{hub.disposition}}"
       SOCLE_SUPPORT: "{{config.SOCLE_SUPPORT}}"
       SOCLE_SMTP_HOTE: "{{config.SOCLE_SMTP_HOTE}}"
