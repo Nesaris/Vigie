@@ -1,5 +1,13 @@
 [
   {
+    "version": "1.9.0",
+    "date": "2026-12-19",
+    "points": [
+      "Écran de connexion aux couleurs de chaque gamme du Hub (SOMA, Console, Exploitation, Lavande, Studio), de jour comme de nuit : les deux mains en points et la carte prennent la palette et les formes de la gamme choisie.",
+      "Nouveau décor au choix : l’ange déchu, en 60 000 points. Réglage « Décor de l’écran de connexion » dans Services → Configurer du Hub ; les deux mains restent le décor par défaut."
+    ]
+  },
+  {
     "version": "1.8.1",
     "date": "2026-12-07",
     "points": [

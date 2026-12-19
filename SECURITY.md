@@ -560,3 +560,7 @@ Aucun contrôle ne change de statut. Socle 12fc8cc embarqué (de 1661aef) : le m
 ## Suivi du 2026-12-07 (1.8.1) : icônes PNG
 
 Aucun contrôle ne change de statut. Deux images statiques ajoutées (`web/icone-180.png`, `web/icone-512.png`), servies sans session comme l’icône SVG ; générées depuis le tracé du logo, sans métadonnées.
+
+## Suivi du 2026-12-19 (1.9.0) : écran de connexion par gamme et décor au choix
+
+Aucun contrôle ne change de statut. Socle 4411ead embarqué (de 515df04) : la porte d’entrée prend la palette de la gamme déjà posée par le serveur (`data-gamme`) et accepte un second motif, l’ange déchu, fichier statique du socle (`socle/web/givre-ange.json`, même origine). Nouveau réglage `SOCLE_DECOR` (`mains` par défaut, ou `ange`), posé par le Hub depuis la configuration du service ; liste fermée, toute autre valeur arrête le démarrage, et vide vaut les mains. Aucune route, aucune donnée, aucune sortie réseau ; aucun script, police ou image tiers, la politique de contenu est inchangée. Le formulaire et ses contrôles (limitation, second facteur, clés d’accès) ne bougent pas. Contrôles rejoués : essais du service et du socle ; empreintes du socle vérifiées ; identité et fuseau du commit (CodexX64, UTC, aucune mention d’outil) ; liste d’anonymat sur le diff.
