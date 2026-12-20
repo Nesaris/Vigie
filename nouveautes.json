@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.9.2",
+    "date": "2026-12-20",
+    "points": [
+      "Image : Node 24.24.0 (failles hautes de Node 24.22.3 corrigées) ; les versions 1.9.0 et 1.9.1 n’avaient pas pu être publiées, la 1.9.2 apporte leurs nouveautés."
+    ]
+  },
+  {
     "version": "1.9.1",
     "date": "2026-12-20",
     "points": [

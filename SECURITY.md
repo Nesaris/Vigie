@@ -568,3 +568,7 @@ Aucun contrôle ne change de statut. Socle 4411ead embarqué (de 515df04) : la p
 ## Suivi du 2026-12-20 (1.9.1) : image du fichier Compose
 
 Aucun contrôle ne change de statut. Le fichier `docker-compose.yml` de l’installation sans le Hub désignait encore l’image 1.8.1 ; il désigne celle de la version publiée, comme le vérifie l’essai du manifeste. Aucune autre ligne ne change. Contrôles rejoués : essais du service et du socle ; empreintes du socle vérifiées ; identité et fuseau du commit (CodexX64, UTC, aucune mention d’outil) ; liste d’anonymat sur le diff.
+
+## Suivi du 2026-12-20 (1.9.2) : image de base Node 24.24.0
+
+Aucun contrôle ne change de statut. Le crible de l’image (grype, seuil « haute », failles corrigées seulement) refusait Node 24.22.3 : quatre failles hautes du moteur, corrigées dans la 24.24.0. L’image part désormais de `node:24.24.0-alpine`, toujours épinglée par l’empreinte de son index multi-architecture ; paquets du système remis à niveau à la construction, comme avant. Aucun code du service ne change. Contrôles rejoués : crible de l’image construite localement (aucune faille corrigible) ; démarrage et sonde de santé de l’image ; empreintes du socle vérifiées ; identité et fuseau du commit (CodexX64, UTC, aucune mention d’outil) ; liste d’anonymat sur le diff.

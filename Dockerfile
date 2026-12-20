@@ -3,7 +3,7 @@
 # TLS et zlib sont dans le moteur). Image de base épinglée par empreinte
 # (index multi-architecture amd64 + arm64) : une étiquette peut être déplacée,
 # une empreinte non.
-ARG NODE_IMAGE=node:24.22.3-alpine@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5
+ARG NODE_IMAGE=node:24.24.0-alpine@sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
 FROM ${NODE_IMAGE}
 # Paquets du système à jour, et pas de npm, npx, corepack ni yarn : le service
 # n'a aucune dépendance npm, ils n'ont rien à faire dans l'image.
