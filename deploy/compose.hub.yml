@@ -64,6 +64,7 @@ services:
       SOCLE_PROXYS: "{{config.SOCLE_PROXYS}}"
       SOCLE_ORIGINES: "{{config.SOCLE_ORIGINES}}"
       SOCLE_URL_PUBLIQUE: "{{config.SOCLE_URL_PUBLIQUE}}"
+      # hub-gammes: studio (le socle connaît la gamme Studio : un Hub 0.36.9 ou plus la lui envoie)
       SOCLE_THEME: "{{hub.apparence}}"
       SOCLE_DISPOSITION: "{{hub.disposition}}"
       SOCLE_DECOR: "{{config.SOCLE_DECOR}}"
