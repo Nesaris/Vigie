@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.9.3",
+    "date": "2026-12-20",
+    "points": [
+      "Gamme Studio : le service prend enfin l’apparence Studio du Hub (fond gris clair, menu flottant, boutons ronds, police Hanken Grotesk), et sa page de connexion bleue à carte blanche, assistant de configuration compris ; avant, il retombait sur l’apparence par défaut."
+    ]
+  },
+  {
     "version": "1.9.2",
     "date": "2026-12-20",
     "points": [
