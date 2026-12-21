@@ -46,7 +46,9 @@ function logoTexte(hauteur = 20) {
 appliquerTheme();
 const SERVICE = 'VIGIE';
 const api = new Api({ surDeconnexion: () => location.reload() });
+import { updateNotice } from '/socle/updates.js';
 const etatPorte = await porte({ api, service: SERVICE, marque: logoMarque(20), sousTitre: 'audit et veille du réseau' });
+const updates = etatPorte.session.compte.role === 'admin' ? updateNotice('/api/compte/update', etatPorte.session.compte.identifiant) : null;
 const moi = etatPorte.session.compte;
 const admin = moi.role === 'admin';
 const membre = admin || moi.role === 'membre';
@@ -119,6 +121,7 @@ const app = h('div', { class: 'app' },
       h('button', { class: 'btn sm flat plein', type: 'button', onclick: async () => { await api.post('/api/compte/deconnexion'); location.reload(); } }, icone('sortie', 14), 'Se déconnecter'))),
   h('div', { class: 'voile-rail', onclick: () => app.classList.remove('menu-ouvert') }),
   h('main', { class: 'main' },
+    updates?.bar,
     h('header', { class: 'top' },
       h('button', { class: 'ghost menu', type: 'button', 'aria-label': 'Menu', onclick: () => app.classList.toggle('menu-ouvert') }, icone('menu')),
       h('div', { class: 'topright' }, basculeTheme(), h('div', { class: 'who', title: moi.identifiant, text: moi.identifiant.slice(0, 2).toUpperCase() }))),
@@ -438,6 +441,7 @@ async function pageReglages() {
   const r = await api.get('/api/reglages');
   return h('div', { class: 'page' },
     h('div', { class: 'headrow' }, h('div', {}, h('h1', { class: 'title', text: 'Réglages' }), h('p', { class: 'lede', text: 'IA, veille, réaction rapide, sources et alertes. Le compte et ses facteurs sont dans Sécurité.' }))),
+    updates?.settings,
     h('div', { class: 'grille' }, carteIAReglage(r), carteVeille(r), carteReaction(r), carteSourcesReglage(r), carteBilletterie(r), carteTelegram(r)));
 }
 

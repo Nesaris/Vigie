@@ -6,6 +6,7 @@
 //   if (await portail.traiter(req, res, url, ctx)) return;
 //   portail.exiger(ctx, { role: 'admin' });   // avant chaque route protégée
 import net from 'node:net';
+import { UpdateNotice } from './updates.js';
 import { Debit, adresseClient, estSecurise, hoteLocal, lireCookies, lireCorps, origineDe, poseCookie, relaisVu, repondreJson } from './http.js';
 import { valider } from './schema.js';
 import { ErreurHttp, aleatoire, egal, sha256hex } from './outils.js';
@@ -49,6 +50,7 @@ export class Portail {
     // jeton à lui seul, distinct de celui du service, et un débit qui borne
     // les essais.
     this.jetonAdminHub = jetonAdminHub;
+    this.updateNotice = new UpdateNotice();
     this.essaisHub = new Debit({ max: 60 });
   }
 
@@ -224,6 +226,10 @@ export class Portail {
 
     // --- publiques ---
     if (m === 'GET' && p === '/api/compte/etat') return this.etat(ctx);
+    if (m === 'GET' && p === '/api/compte/update') {
+      this.exiger(ctx, { role: 'admin' });
+      return { update: this.updateNotice.get() };
+    }
 
     // Nouveautés lues (ou passées) : la fenêtre ne revient plus pour cette version.
     if (m === 'POST' && p === '/api/compte/nouveautes/vues' && this.nouveautes) {
@@ -467,6 +473,11 @@ export class Portail {
       }
       return { envoye: true, a: compte.courriel, expire };
     };
+    if (m === 'POST' && p === '/api/compte/hub/update') {
+      const body = await lireCorps(req, { limite: 2048 });
+      if (!this.updateNotice.set(body)) throw new ErreurHttp(400, 'Invalid update notice.');
+      return { ok: true };
+    }
     if (m === 'GET' && p === '/api/compte/hub/comptes') return c.lister().map(x => ({ ...x, a2f: !!(x.facteurs.totp || x.facteurs.cles) }));
     if (m === 'POST' && p === '/api/compte/hub/comptes') {
       const b = await this.corps(ctx, { identifiant: S.identifiant, affichage: { type: 'chaine', max: 80 }, role: { type: 'chaine', parmi: ['membre', 'lecture', 'admin'], defaut: 'membre' }, courriel: { type: 'chaine', max: 254 }, envoyer: { type: 'booleen', defaut: false } });
