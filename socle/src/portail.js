@@ -474,7 +474,7 @@ export class Portail {
       return { envoye: true, a: compte.courriel, expire };
     };
     if (m === 'POST' && p === '/api/compte/hub/update') {
-      const body = await lireCorps(req, { limite: 2048 });
+      const body = await lireCorps(req, { limite: 4096 });
       if (!this.updateNotice.set(body)) throw new ErreurHttp(400, 'Invalid update notice.');
       return { ok: true };
     }

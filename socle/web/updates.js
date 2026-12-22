@@ -7,6 +7,14 @@ export function updateNotice(endpoint, user = '') {
     pt: ['Atualização disponível', 'Atualizar', 'Mais tarde', 'Abrir no Hub para confirmar', 'Nova imagem'],
     it: ['Aggiornamento disponibile', 'Aggiorna', 'Più tardi', 'Apri in Hub per confermare', 'Nuova immagine'],
   };
+  const flaws = {
+    en: ['Security flaw in this version', 'Our teams are working on it', 'Fixed in the update', { critical: 'critical', high: 'high', medium: 'medium', low: 'low' }],
+    fr: ['Faille de sécurité dans cette version', 'Nos équipes travaillent dessus', 'Corrigée dans la mise à jour', { critical: 'critique', high: 'haute', medium: 'moyenne', low: 'faible' }],
+    es: ['Fallo de seguridad en esta versión', 'Nuestros equipos están trabajando en ello', 'Corregido en la actualización', { critical: 'crítico', high: 'alto', medium: 'medio', low: 'bajo' }],
+    de: ['Sicherheitslücke in dieser Version', 'Unsere Teams arbeiten daran', 'Im Update behoben', { critical: 'kritisch', high: 'hoch', medium: 'mittel', low: 'niedrig' }],
+    pt: ['Falha de segurança nesta versão', 'As nossas equipas estão a trabalhar nisso', 'Corrigida na atualização', { critical: 'crítica', high: 'alta', medium: 'média', low: 'baixa' }],
+    it: ['Falla di sicurezza in questa versione', 'I nostri team ci stanno lavorando', 'Corretta nell’aggiornamento', { critical: 'critica', high: 'alta', medium: 'media', low: 'bassa' }],
+  };
   const make = (tag, cls, text) => {
     const node = document.createElement(tag);
     node.className = cls;
@@ -27,20 +35,38 @@ export function updateNotice(endpoint, user = '') {
       settings.replaceChildren();
       if (active) {
         const [title, update, later, confirm, image] = labels[lang] || labels.en;
+        const [flaw, working, fixed, levels] = flaws[lang] || flaws.en;
+        const list = active.advisories || [];
+        const named = a => a.id + ' · ' + levels[a.severity] + (a.score === null ? '' : ' ' + a.score);
+        const state = done => (done ? fixed : working);
         const url = new URL(active.hub);
         // Without a published Hub name, the host ports share one machine.
         if (url.hostname === 'hub') url.hostname = location.hostname;
         url.hash = 'update/' + active.instance;
         key = 'hub:later:' + user + ':' + active.instance;
-        stamp = JSON.stringify([active.version, active.image, active.replacement]);
+        stamp = JSON.stringify([active.version, active.image, active.replacement, ...list.map(a => [a.id, a.fixed])]);
         try { deferred = localStorage.getItem(key); } catch { /* memory only */ }
         for (const host of [bar, settings]) {
           const info = make('div', 'update-info');
-          info.append(make('strong', '', title), make('span', '', [active.replacement, 'v' + active.version, active.image && image].filter(Boolean).join(' · ')));
+          const offer = [active.replacement, 'v' + active.version, active.image && image].filter(Boolean).join(' · ');
+          const solved = active.version && list.every(a => a.fixed);
+          host.classList.toggle('update-flaw', list.length > 0);
+          if (list.length) {
+            info.append(make('strong', '', flaw));
+            // The bar holds on one line: the worst flaw, how many more, and where the fix stands.
+            if (host === bar) info.append(make('span', '', named(list[0]) + (list.length > 1 ? ' +' + (list.length - 1) : '')), make('em', '', solved ? fixed + ' · ' + offer : working));
+            else for (const a of list) {
+              const line = make('p', '');
+              line.append(make('span', '', named(a)), make('em', '', state(a.fixed)));
+              info.append(line);
+            }
+          }
+          if (active.version && list.length) { if (host !== bar || !solved) info.append(make('em', '', title + ' · ' + offer)); }
+          else if (active.version) info.append(make('strong', '', title), make('span', '', offer));
           const link = make('a', 'update-apply', update);
           Object.assign(link, { href: url.href, target: '_blank', rel: 'noopener noreferrer', title: confirm });
           const actions = make('div', 'update-actions');
-          actions.append(link);
+          if (active.version) actions.append(link);
           if (host === bar) {
             const button = make('button', 'update-later', later);
             button.type = 'button';

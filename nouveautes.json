@@ -1,5 +1,10 @@
 [
   {
+    "version": "1.10.0",
+    "date": "2026-12-22",
+    "points": ["When a security flaw is found in the version you run, the service says so to its administrators as soon as it is known, even before a fix exists: its number, its severity, and whether the fix is being worked on or already in the available update."]
+  },
+  {
     "version": "1.9.4",
     "date": "2026-12-21",
     "points": ["When the Hub has an update, open it from the top bar or choose Later. The update stays available in Settings."]

@@ -9,6 +9,11 @@
 .update-notice .update-info,.update-notice .update-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;overflow-wrap:anywhere;min-width:0}
 .update-notice .update-info strong{font-weight:650}
 .update-notice .update-info span{font-size:12px;color:var(--up-accent);font-weight:600}
+.update-notice.update-flaw{--up-accent:var(--alarm,#ff8a96)}
+.update-notice.update-flaw .update-info strong{color:var(--up-accent)}
+.update-notice .update-info em{font-style:normal;font-weight:500}
+.update-notice .update-info p{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;flex-basis:100%}
+.update-notice.update-settings.update-flaw .update-info{justify-content:flex-start}
 .update-notice .update-apply,.update-notice .update-later{
   display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:34px;
   margin:0;padding:6px 12px;box-sizing:border-box;border:0;border-radius:8px;
