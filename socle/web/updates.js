@@ -51,6 +51,8 @@ export function updateNotice(endpoint, user = '') {
           const offer = [active.replacement, 'v' + active.version, active.image && image].filter(Boolean).join(' · ');
           const solved = active.version && list.every(a => a.fixed);
           host.classList.toggle('update-flaw', list.length > 0);
+          // Worst first: its severity gives the colour, as in the Hub.
+          if (list.length) host.dataset.gravite = list[0].severity; else delete host.dataset.gravite;
           if (list.length) {
             info.append(make('strong', '', flaw));
             // The bar holds on one line: the worst flaw, how many more, and where the fix stands.
@@ -68,7 +70,9 @@ export function updateNotice(endpoint, user = '') {
           const actions = make('div', 'update-actions');
           if (active.version) actions.append(link);
           if (host === bar) {
-            const button = make('button', 'update-later', later);
+            const button = make('button', 'update-later', list.length ? '×' : later);
+            button.title = later;
+            button.setAttribute('aria-label', later);
             button.type = 'button';
             button.onclick = () => {
               deferred = stamp;

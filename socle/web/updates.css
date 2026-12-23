@@ -9,11 +9,8 @@
 .update-notice .update-info,.update-notice .update-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;overflow-wrap:anywhere;min-width:0}
 .update-notice .update-info strong{font-weight:650}
 .update-notice .update-info span{font-size:12px;color:var(--up-accent);font-weight:600}
-.update-notice.update-flaw{--up-accent:var(--alarm,#ff8a96)}
-.update-notice.update-flaw .update-info strong{color:var(--up-accent)}
 .update-notice .update-info em{font-style:normal;font-weight:500}
 .update-notice .update-info p{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0;flex-basis:100%}
-.update-notice.update-settings.update-flaw .update-info{justify-content:flex-start}
 .update-notice .update-apply,.update-notice .update-later{
   display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:34px;
   margin:0;padding:6px 12px;box-sizing:border-box;border:0;border-radius:8px;
@@ -24,4 +21,26 @@
 .update-notice .update-apply:hover,.update-notice .update-later:hover{text-decoration:underline;text-underline-offset:3px}
 .update-notice :is(a,button):focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
 @media(max-width:600px){.update-notice,.update-notice.update-settings{padding:9px 10px;justify-content:center;gap:6px 12px}}
+/* A known flaw: the thin, filled bar of the Hub, one colour per severity, the text on the left. */
+.update-notice[data-gravite]{--up-accent:var(--up-fg);border:0;background:var(--up-bg);color:var(--up-fg)}
+.update-notice[data-gravite="critical"]{--up-bg:#c62828;--up-fg:#fff}
+.update-notice[data-gravite="high"]{--up-bg:#f57c00;--up-fg:#1c1000}
+.update-notice:is([data-gravite="medium"],[data-gravite="low"]){--up-bg:#fccc2f;--up-fg:#1c1600}
+.update-notice[data-gravite] .update-info{flex:1;justify-content:flex-start;gap:2px 0}
+.update-notice[data-gravite] .update-info span{color:inherit;font-size:inherit;font-weight:500}
+.update-notice[data-gravite] .update-info :is(strong,span,em)+:is(span,em)::before{content:"·";margin:0 7px}
+.update-notice[data-gravite] .update-actions{flex:none;flex-wrap:nowrap}
+.update-notice[data-gravite] .update-apply{min-height:26px;padding:3px 11px;border-radius:7px;font-size:12px;color:var(--up-bg);background:var(--up-fg)}
+.update-notice.update-bar[data-gravite]{flex-wrap:nowrap;gap:8px;min-height:34px;padding:3px 8px 3px 24px;font-size:12.5px}
+.update-notice.update-bar[data-gravite] .update-later{width:30px;min-height:28px;padding:0;border-radius:7px;font-size:19px;line-height:1}
+.update-notice.update-bar[data-gravite] .update-later:hover{text-decoration:none}
+.update-notice.update-settings[data-gravite]{padding:10px 10px 10px 14px;border-radius:10px}
+.update-notice[data-gravite] .update-info p{gap:0}
+@media(max-width:600px){
+  .update-notice.update-bar[data-gravite]{padding:6px 8px 6px 14px}
+  /* one part per line: no separator to leave alone at the start of a line */
+  .update-notice[data-gravite] .update-info :is(strong,span,em)+:is(span,em)::before{content:none}
+  .update-notice[data-gravite] .update-info p{column-gap:10px}
+  .update-notice[data-gravite] .update-info :is(span,em){margin-right:10px}
+}
 .main:has(.update-settings:not([hidden])) > .update-bar{display:none}
